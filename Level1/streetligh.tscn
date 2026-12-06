@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clko6ciaeakwv"]
+
+[ext_resource type="PackedScene" uid="uid://i7fhquvyry1i" path="res://Level1/street_light.glb" id="1_63d5p"]
+
+[node name="Streetligh" type="Node3D" unique_id=1176905683]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="." unique_id=1229652744 instance=ExtResource("1_63d5p")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Sketchfab_Scene" unique_id=825462661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.3070264, 1.7856226)
+light_color = Color(0.99454314, 1, 0.8948835, 1)
+light_energy = 15.0
+light_indirect_energy = 3.0
+omni_range = 0.33003363
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=193448275]
+transform = Transform3D(1, 0, 0, 0, -0.122423135, 0.992478, 0, -0.992478, -0.122423135, 0, 6.251817, 1.7721567)
+light_color = Color(1, 0.88895184, 0.7188184, 1)
+spot_range = 30.0
+spot_angle = 30.0

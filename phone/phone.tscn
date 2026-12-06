@@ -1,14 +1,43 @@
 [gd_scene format=3 uid="uid://hyv2pjufemx0"]
 
 [ext_resource type="PackedScene" uid="uid://beeultfcp0xpc" path="res://phone/68915e37-f1c2-4486-b41f-fd2fe6711afa.glb" id="1_pu2er"]
+[ext_resource type="Script" uid="uid://tqqfkjxwuisr" path="res://phone/phone_area.gd" id="1_vsac8"]
 [ext_resource type="AudioStream" uid="uid://dqkfdlh5cknjh" path="res://phone/phone_ring.wav" id="2_vsac8"]
-[ext_resource type="Script" uid="uid://ctoo4luqfkgf7" path="res://phone/phonering.gd" id="3_prab7"]
+[ext_resource type="FontFile" uid="uid://dgpj50416qpt7" path="res://button/Minecraft.ttf" id="3_prab7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2a8ig"]
+radius = 2.8837786
 
 [node name="Phone" type="Node3D" unique_id=810066589]
 
-[node name="phonemodel" parent="." unique_id=1485618802 instance=ExtResource("1_pu2er")]
+[node name="PhoneArea" type="Area3D" parent="." unique_id=574312510]
+script = ExtResource("1_vsac8")
 
-[node name="phonering" type="AudioStreamPlayer3D" parent="." unique_id=1138700467]
+[node name="phonering" type="AudioStreamPlayer3D" parent="PhoneArea" unique_id=1138700467]
 stream = ExtResource("2_vsac8")
 attenuation_model = 2
-script = ExtResource("3_prab7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="PhoneArea" unique_id=1523160536]
+
+[node name="Label" type="Label" parent="PhoneArea/CanvasLayer" unique_id=1754557601]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -182.0
+offset_top = 20.0
+offset_right = 182.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_prab7")
+theme_override_font_sizes/font_size = 24
+text = "Press \"E\" to Answer the Phone"
+metadata/_edit_use_anchors_ = true
+
+[node name="phonemodel" parent="PhoneArea" unique_id=1485618802 instance=ExtResource("1_pu2er")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhoneArea" unique_id=791605535]
+shape = SubResource("SphereShape3D_2a8ig")
+
+[connection signal="area_entered" from="PhoneArea" to="PhoneArea" method="_on_area_entered"]
+[connection signal="area_exited" from="PhoneArea" to="PhoneArea" method="_on_area_exited"]

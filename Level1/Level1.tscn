@@ -1,3 +1,677 @@
 [gd_scene format=3 uid="uid://kiqtj02ocnl8"]
 
+[ext_resource type="Texture2D" uid="uid://b0xpne44gqqbq" path="res://Level1/level1textures/NightSkyHDRI001_4K_HDR.exr" id="1_jip2a"]
+[ext_resource type="Texture2D" uid="uid://dekgg36ala3mk" path="res://Level1/level1textures/Road011C_2K-PNG_Color.png" id="1_su40w"]
+[ext_resource type="PackedScene" uid="uid://d3bim1xr2ukod" path="res://player/player.tscn" id="1_yr1vs"]
+[ext_resource type="Texture2D" uid="uid://coy6pild3lndy" path="res://Level1/level1textures/Road011C_2K-PNG_NormalGL.png" id="2_jip2a"]
+[ext_resource type="Texture2D" uid="uid://dw2ssk5ixwcej" path="res://Level1/level1textures/Road011C_2K-PNG_Roughness.png" id="3_whjdy"]
+[ext_resource type="Texture2D" uid="uid://bbryjvgllcqkg" path="res://Level1/level1textures/Bricks097_2K-PNG_Color.png" id="5_swm5x"]
+[ext_resource type="Texture2D" uid="uid://bxuqguinsskdf" path="res://Level1/level1textures/Bricks097_2K-PNG_NormalGL.png" id="6_kisfv"]
+[ext_resource type="Texture2D" uid="uid://drui6s51wm8le" path="res://Level1/level1textures/Bricks097_2K-PNG_Roughness.png" id="7_d1hkq"]
+[ext_resource type="Texture2D" uid="uid://woj8psfd7ru5" path="res://Level1/level1textures/Concrete044D_2K-PNG_Color.png" id="8_wupst"]
+[ext_resource type="Texture2D" uid="uid://c7qskclictlfw" path="res://Level1/level1textures/Concrete044D_2K-PNG_NormalGL.png" id="9_vbyw3"]
+[ext_resource type="Texture2D" uid="uid://blut01tvl3cj5" path="res://Level1/level1textures/Concrete044D_2K-PNG_Roughness.png" id="10_nx6to"]
+[ext_resource type="Texture2D" uid="uid://cekyid75bppor" path="res://Level1/level1textures/Concrete046_2K-PNG_Color.png" id="11_3nehy"]
+[ext_resource type="Texture2D" uid="uid://cl1rk4cox2xdk" path="res://Level1/level1textures/Concrete046_2K-PNG_NormalGL.png" id="12_jwu6d"]
+[ext_resource type="Texture2D" uid="uid://ccuqh2ewqq0t4" path="res://Level1/level1textures/Concrete046_2K-PNG_Roughness.png" id="13_07if4"]
+[ext_resource type="Texture2D" uid="uid://d4mgp404ymm7w" path="res://Level1/level1textures/buildingstexture.png" id="14_gcfeh"]
+[ext_resource type="PackedScene" uid="uid://clko6ciaeakwv" path="res://Level1/streetligh.tscn" id="16_whjdy"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_whjdy"]
+panorama = ExtResource("1_jip2a")
+
+[sub_resource type="Sky" id="Sky_jip2a"]
+sky_material = SubResource("PanoramaSkyMaterial_whjdy")
+
+[sub_resource type="Environment" id="Environment_whjdy"]
+background_mode = 2
+sky = SubResource("Sky_jip2a")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1sf3y"]
+load_path = "res://.godot/imported/PavingStones150_2K-PNG_Color.png-ad23545f7465b104d667d57d67b4a2cb.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kducn"]
+load_path = "res://.godot/imported/PavingStones150_2K-PNG_NormalGL.png-08a6a278080d143dec39163dc0dac9ba.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a2gf0"]
+load_path = "res://.godot/imported/PavingStones150_2K-PNG_Roughness.png-6a158676e0c4bf06e94b9542dfd0ab04.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22xjp"]
+roughness_texture = SubResource("CompressedTexture2D_a2gf0")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = SubResource("CompressedTexture2D_kducn")
+detail_enabled = true
+detail_albedo = SubResource("CompressedTexture2D_1sf3y")
+detail_normal = SubResource("CompressedTexture2D_kducn")
+uv1_scale = Vector3(300, 10, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2a8ig"]
+material = SubResource("StandardMaterial3D_22xjp")
+size = Vector2(300, 10)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_axawr"]
+data = PackedVector3Array(250, 0, 50, -250, 0, 50, 250, 0, -50, -250, 0, 50, -250, 0, -50, 250, 0, -50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iits7"]
+roughness_texture = ExtResource("3_whjdy")
+normal_enabled = true
+normal_scale = 2.5
+normal_texture = ExtResource("2_jip2a")
+detail_enabled = true
+detail_albedo = ExtResource("1_su40w")
+detail_normal = ExtResource("2_jip2a")
+uv1_scale = Vector3(1, 120, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7taos"]
+material = SubResource("StandardMaterial3D_iits7")
+size = Vector2(5, 300)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4bnji"]
+data = PackedVector3Array(250, 0, 10, -250, 0, 10, 250, 0, -10, -250, 0, 10, -250, 0, -10, 250, 0, -10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pielt"]
+roughness_texture = ExtResource("7_d1hkq")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("6_kisfv")
+detail_enabled = true
+detail_albedo = ExtResource("5_swm5x")
+detail_normal = ExtResource("6_kisfv")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e2grr"]
+material = SubResource("StandardMaterial3D_pielt")
+size = Vector2(10, 10)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_su40w"]
+data = PackedVector3Array(5, 0, 5, -5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5, 5, 0, -5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xtbfl"]
+roughness_texture = ExtResource("10_nx6to")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("9_vbyw3")
+detail_enabled = true
+detail_albedo = ExtResource("8_wupst")
+detail_normal = ExtResource("9_vbyw3")
+uv1_scale = Vector3(10, 13, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pielt"]
+material = SubResource("StandardMaterial3D_xtbfl")
+size = Vector2(10, 13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvsd3"]
+roughness_texture = ExtResource("13_07if4")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("12_jwu6d")
+detail_enabled = true
+detail_albedo = ExtResource("11_3nehy")
+detail_normal = ExtResource("12_jwu6d")
+uv1_scale = Vector3(8, 10, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xtbfl"]
+material = SubResource("StandardMaterial3D_xvsd3")
+size = Vector2(8, 10)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_jip2a"]
+data = PackedVector3Array(5, 0, 5, -5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5, 5, 0, -5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_su40w"]
+transparency = 1
+albedo_texture = ExtResource("14_gcfeh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jip2a"]
+transparency = 1
+albedo_texture = ExtResource("14_gcfeh")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xvsd3"]
+material = SubResource("StandardMaterial3D_jip2a")
+size = Vector2(75, 75)
+
 [node name="Level1" type="Node3D" unique_id=119184288]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2070232868]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_energy = 0.1
+light_angular_distance = 40.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=13772252]
+environment = SubResource("Environment_whjdy")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=989926032]
+mesh = SubResource("PlaneMesh_2a8ig")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=1706439840]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=1546147637]
+shape = SubResource("ConcavePolygonShape3D_axawr")
+
+[node name="Road" type="MeshInstance3D" parent="." unique_id=1678582762]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.02, 0)
+mesh = SubResource("PlaneMesh_7taos")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Road" unique_id=424546748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Road/StaticBody3D" unique_id=1258134074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("ConcavePolygonShape3D_4bnji")
+
+[node name="Player" parent="." unique_id=1659205425 instance=ExtResource("1_yr1vs")]
+transform = Transform3D(-3.278354e-08, 0, -0.75, 0, 0.75, 0, 0.75, 0, -3.278354e-08, -145.44, 0.8804705, -0.184)
+
+[node name="wallb" type="MeshInstance3D" parent="." unique_id=345637009]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -3.8338928, 4.124656)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wallb" unique_id=191079204]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallb/StaticBody3D" unique_id=110383909]
+transform = Transform3D(41.685272, 0, 0, 0, 0.99999994, -7.1054274e-15, 0, 0, 2.5267346, 25.774822, 0, 0.52385855)
+shape = SubResource("ConcavePolygonShape3D_su40w")
+
+[node name="wallb2" type="MeshInstance3D" parent="wallb" unique_id=688402770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.774822, 0, 0.5238584)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallb3" type="MeshInstance3D" parent="wallb" unique_id=1736762096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.265457, -1.1920929e-07, 1.7619478)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallb4" type="MeshInstance3D" parent="wallb" unique_id=436355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.18511, -1.1920929e-07, 1.1143882)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc" type="MeshInstance3D" parent="wallb" unique_id=207574111]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -10.904367, -0.11415255, 0.94620836)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc3" type="MeshInstance3D" parent="wallb" unique_id=637824627]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 15.921156, -0.11415255, 1.7032539)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc5" type="MeshInstance3D" parent="wallb" unique_id=1001139975]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 48.929184, -0.11415255, 0.9025885)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc7" type="MeshInstance3D" parent="wallb" unique_id=364716637]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 65.56314, -0.11415255, 2.0302541)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc2" type="MeshInstance3D" parent="wallb" unique_id=953978052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.215825, -0.030846119, 0.49534595)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb9" type="MeshInstance3D" parent="wallb" unique_id=1285324217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.06689, -1.1920929e-07, 2.4950223)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc17" type="MeshInstance3D" parent="wallb" unique_id=123733726]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -62.920555, -0.11415267, 3.6744175)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc18" type="MeshInstance3D" parent="wallb" unique_id=260495784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.625885, -0.030846238, 2.4665098)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc4" type="MeshInstance3D" parent="wallb" unique_id=554380316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.20437, -0.030846238, 3.098022)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb6" type="MeshInstance3D" parent="wallb" unique_id=52149455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.48763, -1.1920929e-07, 1.8714193)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallb7" type="MeshInstance3D" parent="wallb" unique_id=1729432967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.97826, -2.3841858e-07, 3.7795458)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc11" type="MeshInstance3D" parent="wallb" unique_id=1563455060]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 121.63396, -0.11415267, 4.2475452)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc12" type="MeshInstance3D" parent="wallb" unique_id=1688366933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.92863, -0.030846238, 1.8429068)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc13" type="MeshInstance3D" parent="wallb" unique_id=578425519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.91718, -0.030846357, 5.290561)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc6" type="MeshInstance3D" parent="wallb" unique_id=479130041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.586735, -0.030846357, 4.5239863)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb10" type="MeshInstance3D" parent="wallb" unique_id=1500319396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.17039, -1.1920929e-07, 1.1143882)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc19" type="MeshInstance3D" parent="wallb" unique_id=267996510]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -86.79236, -0.11415279, 6.5060353)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc20" type="MeshInstance3D" parent="wallb" unique_id=1647768790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.76877, -0.030846238, 3.0726867)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc21" type="MeshInstance3D" parent="wallb" unique_id=990303088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.55532, -0.030846238, 2.4665098)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb11" type="MeshInstance3D" parent="wallb" unique_id=446701909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.09982, -2.3841858e-07, 5.458186)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallb12" type="MeshInstance3D" parent="wallb" unique_id=762457725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.50388, -2.3841858e-07, 4.6514463)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc22" type="MeshInstance3D" parent="wallb" unique_id=104027410]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -117.721794, -0.11415267, 4.308636)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc23" type="MeshInstance3D" parent="wallb" unique_id=1057185331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.698204, -0.030846238, 1.9096655)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc24" type="MeshInstance3D" parent="wallb" unique_id=61862237]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -134.96323, -0.11415267, 3.7155948)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc25" type="MeshInstance3D" parent="wallb" unique_id=1782834827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.93964, -0.030846238, 1.3166242)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb5" type="MeshInstance3D" parent="wallb" unique_id=1798635272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.57924, -1.1920929e-07, 2.991309)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc8" type="MeshInstance3D" parent="wallb" unique_id=798628167]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 82.32331, -0.11415255, 2.7795093)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallb8" type="MeshInstance3D" parent="wallb" unique_id=1206708102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.63842, -1.1920929e-07, 1.8277346)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc14" type="MeshInstance3D" parent="wallb" unique_id=2145548272]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -37.26039, -0.11415255, 2.7436006)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc15" type="MeshInstance3D" parent="wallb" unique_id=1329927610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.236797, -0.030846357, 5.237333)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc16" type="MeshInstance3D" parent="wallb" unique_id=1921557576]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -20.500221, -0.11415267, 3.4928555)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc9" type="MeshInstance3D" parent="wallb" unique_id=374513947]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 98.95727, -0.11415255, 1.0673577)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc10" type="MeshInstance3D" parent="wallb" unique_id=1941449932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.980865, -0.030846357, 4.848495)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb2" type="MeshInstance3D" parent="." unique_id=1409958125]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, -2.5563421, -4.168282)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wallb2" unique_id=1516901260]
+transform = Transform3D(42.11402, 0, 8.4703295e-22, 0, 0.99999905, 0, 0, 0, 2.6383288, 25.774822, 1.4305115e-06, 0.52385855)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallb2/StaticBody3D" unique_id=94024715]
+transform = Transform3D(0.99999994, 0, 2.646978e-23, 0, 1, 7.1054274e-15, -6.7762636e-21, 1.7763568e-15, 0.99999994, 0, -2.3841858e-07, 0)
+shape = SubResource("ConcavePolygonShape3D_jip2a")
+
+[node name="wallb2" type="MeshInstance3D" parent="wallb2" unique_id=625577246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.774822, 0, 0.5238584)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallb3" type="MeshInstance3D" parent="wallb2" unique_id=316006843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.265457, 0, 1.7619479)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallb4" type="MeshInstance3D" parent="wallb2" unique_id=842519097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.18511, -1.1920929e-07, 1.1143882)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc" type="MeshInstance3D" parent="wallb2" unique_id=487397495]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -10.904367, -0.11415255, 0.94620836)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc3" type="MeshInstance3D" parent="wallb2" unique_id=1947946018]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 15.921156, -0.11415255, 1.7032539)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc5" type="MeshInstance3D" parent="wallb2" unique_id=2125263687]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 48.929184, -0.11415255, 0.9025885)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc7" type="MeshInstance3D" parent="wallb2" unique_id=42940701]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 65.56314, -0.11415255, 2.0302541)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc2" type="MeshInstance3D" parent="wallb2" unique_id=1902329474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.215825, -0.030846119, 0.49534595)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb9" type="MeshInstance3D" parent="wallb2" unique_id=604015115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.06689, -1.1920929e-07, 2.4950223)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc17" type="MeshInstance3D" parent="wallb2" unique_id=812581643]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -62.920555, -0.11415267, 3.6744175)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc18" type="MeshInstance3D" parent="wallb2" unique_id=1442821413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.625885, -0.030846238, 2.4665098)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc4" type="MeshInstance3D" parent="wallb2" unique_id=1787977009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.20437, -0.030846238, 3.098022)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb6" type="MeshInstance3D" parent="wallb2" unique_id=153807334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.48763, -1.1920929e-07, 1.8714193)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallb7" type="MeshInstance3D" parent="wallb2" unique_id=1111438101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.97826, -2.3841858e-07, 3.7795458)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc11" type="MeshInstance3D" parent="wallb2" unique_id=1650783872]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 121.63396, -0.11415267, 4.2475452)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc12" type="MeshInstance3D" parent="wallb2" unique_id=1812974704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.92863, -0.030846238, 1.8429068)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc13" type="MeshInstance3D" parent="wallb2" unique_id=1789600199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.91718, -0.030846357, 5.290561)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc6" type="MeshInstance3D" parent="wallb2" unique_id=1101530374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.586735, -0.030846357, 4.5239863)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb10" type="MeshInstance3D" parent="wallb2" unique_id=1875425908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.17039, -1.1920929e-07, 1.1143882)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc19" type="MeshInstance3D" parent="wallb2" unique_id=2104385986]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -86.79236, -0.11415279, 6.5060353)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc20" type="MeshInstance3D" parent="wallb2" unique_id=677078790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.76877, -0.030846238, 3.0726867)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc21" type="MeshInstance3D" parent="wallb2" unique_id=1445975653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.55532, -0.030846238, 2.4665098)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb11" type="MeshInstance3D" parent="wallb2" unique_id=185299248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.09982, -2.3841858e-07, 5.458186)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallb12" type="MeshInstance3D" parent="wallb2" unique_id=914531412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.50388, -2.3841858e-07, 4.6514463)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc22" type="MeshInstance3D" parent="wallb2" unique_id=622549700]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -117.721794, -0.11415267, 4.308636)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc23" type="MeshInstance3D" parent="wallb2" unique_id=1171782475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.698204, -0.030846238, 1.9096655)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc24" type="MeshInstance3D" parent="wallb2" unique_id=121076337]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -134.96323, -0.11415267, 3.7155948)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc25" type="MeshInstance3D" parent="wallb2" unique_id=1090689660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.93964, -0.030846238, 1.3166242)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallb5" type="MeshInstance3D" parent="wallb2" unique_id=1388065317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.57924, -1.1920929e-07, 2.991309)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc8" type="MeshInstance3D" parent="wallb2" unique_id=1811761122]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 82.32331, -0.11415255, 2.7795093)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallb8" type="MeshInstance3D" parent="wallb2" unique_id=178626766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.63842, -1.1920929e-07, 1.8277346)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="wallc14" type="MeshInstance3D" parent="wallb2" unique_id=1509638964]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -37.26039, -0.11415255, 2.7436006)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc15" type="MeshInstance3D" parent="wallb2" unique_id=1597714605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.236797, -0.030846357, 5.237333)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="wallc16" type="MeshInstance3D" parent="wallb2" unique_id=457582324]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, -20.500221, -0.11415267, 3.4928555)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc9" type="MeshInstance3D" parent="wallb2" unique_id=716393621]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 98.95727, -0.11415255, 1.0673577)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="wallc10" type="MeshInstance3D" parent="wallb2" unique_id=641481571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.980865, -0.030846357, 4.848495)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="apartments" type="MeshInstance3D" parent="." unique_id=344310828]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 14.666821, -19.094162)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments2" type="MeshInstance3D" parent="apartments" unique_id=308342916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.180065, 5.555889, 5.5121756)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments5" type="MeshInstance3D" parent="apartments" unique_id=1735754843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.01035, 2.6059341, 0.79825115)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments6" type="MeshInstance3D" parent="apartments" unique_id=157597433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.830288, 8.161823, 6.3104277)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments3" type="MeshInstance3D" parent="apartments" unique_id=584388829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.093155, -0.4468422, 15.001907)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments4" type="MeshInstance3D" parent="apartments" unique_id=1466462324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.72408, 10.255108, -4.0016136)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments2" type="MeshInstance3D" parent="." unique_id=439879391]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 29.652023, 14.666821, 23.05774)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments2" type="MeshInstance3D" parent="apartments2" unique_id=1689680661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.180065, 5.555889, 5.5121756)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments5" type="MeshInstance3D" parent="apartments2" unique_id=1294655156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.01035, 2.6059341, 0.79825115)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments6" type="MeshInstance3D" parent="apartments2" unique_id=78097738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.830288, 8.161823, 6.3104277)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments3" type="MeshInstance3D" parent="apartments2" unique_id=1599546524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.093155, -0.4468422, 15.001907)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="apartments4" type="MeshInstance3D" parent="apartments2" unique_id=392811036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.72408, 10.25511, 3.7282991)
+material_override = SubResource("StandardMaterial3D_su40w")
+mesh = SubResource("PlaneMesh_xvsd3")
+
+[node name="Streetligh" parent="." unique_id=1176905683 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -136.46928, 0, 3.6419778)
+
+[node name="Streetligh2" parent="Streetligh" unique_id=114689071 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.000289917, 0, 7.2839775)
+
+[node name="Streetligh3" parent="Streetligh" unique_id=360451676 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.614075, 0, 1.1920929e-06)
+
+[node name="Streetligh4" parent="Streetligh" unique_id=802112545 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.614365, 0, 7.283979)
+
+[node name="Streetligh5" parent="Streetligh" unique_id=841166607 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.649643, 0, 2.1457672e-06)
+
+[node name="Streetligh6" parent="Streetligh" unique_id=519004465 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24.649933, 0, 7.28398)
+
+[node name="Streetligh7" parent="Streetligh" unique_id=1261048608 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.263718, 0, 3.33786e-06)
+
+[node name="Streetligh8" parent="Streetligh" unique_id=2078008706 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -37.264008, 0, 7.2839813)
+
+[node name="Streetligh9" parent="Streetligh" unique_id=449165181 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.686874, 0, 4.053116e-06)
+
+[node name="Streetligh10" parent="Streetligh" unique_id=1602225275 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -47.687164, 0, 7.283982)
+
+[node name="Streetligh11" parent="Streetligh" unique_id=234475277 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.30095, 0, 5.2452087e-06)
+
+[node name="Streetligh12" parent="Streetligh" unique_id=125411866 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -60.30124, 0, 7.283983)
+
+[node name="Streetligh13" parent="Streetligh" unique_id=718312764 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.33652, 0, 6.198883e-06)
+
+[node name="Streetligh14" parent="Streetligh" unique_id=1303983552 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -72.33681, 0, 7.283984)
+
+[node name="Streetligh15" parent="Streetligh" unique_id=2025000667 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.95059, 0, 7.390976e-06)
+
+[node name="Streetligh16" parent="Streetligh" unique_id=1773909901 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -84.95088, 0, 7.283985)
+
+[node name="Streetligh17" parent="Streetligh" unique_id=94572728 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.975204, 0, 8.34465e-06)
+
+[node name="Streetligh18" parent="Streetligh" unique_id=398730710 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -95.975494, 0, 7.283986)
+
+[node name="Streetligh19" parent="Streetligh" unique_id=1099226208 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108.58928, 0, 9.536743e-06)
+
+[node name="Streetligh20" parent="Streetligh" unique_id=277024914 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -108.58957, 0, 7.283987)
+
+[node name="Streetligh21" parent="Streetligh" unique_id=1212548816 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120.62485, 0, 1.04904175e-05)
+
+[node name="Streetligh22" parent="Streetligh" unique_id=1187762997 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -120.62514, 0, 7.283988)
+
+[node name="Streetligh23" parent="Streetligh" unique_id=2102336502 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.23892, 0, 1.168251e-05)
+
+[node name="Streetligh24" parent="Streetligh" unique_id=1747878807 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -133.23921, 0, 7.2839894)
+
+[node name="Streetligh25" parent="Streetligh" unique_id=2034168749 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.66208, 0, 1.2636185e-05)
+
+[node name="Streetligh26" parent="Streetligh" unique_id=1822821998 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -143.66237, 0, 7.2839904)
+
+[node name="Streetligh27" parent="Streetligh" unique_id=1915800500 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156.27615, 0, 1.3589859e-05)
+
+[node name="Streetligh28" parent="Streetligh" unique_id=2050702929 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -156.27644, 0, 7.2839913)
+
+[node name="Streetligh29" parent="Streetligh" unique_id=1071520919 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168.31172, 0, 1.4781952e-05)
+
+[node name="Streetligh30" parent="Streetligh" unique_id=1306533172 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -168.31201, 0, 7.283993)
+
+[node name="Streetligh31" parent="Streetligh" unique_id=663930109 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180.9258, 0, 1.5735626e-05)
+
+[node name="Streetligh32" parent="Streetligh" unique_id=1372351681 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -180.92609, 0, 7.2839937)
+
+[node name="Streetligh33" parent="Streetligh" unique_id=107703428 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -195.86641, 0, 1.7166138e-05)
+
+[node name="Streetligh34" parent="Streetligh" unique_id=1374337048 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -195.8667, 0, 7.2839947)
+
+[node name="Streetligh35" parent="Streetligh" unique_id=1780997368 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -208.48048, 0, 1.8119812e-05)
+
+[node name="Streetligh36" parent="Streetligh" unique_id=579308114 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -208.48077, 0, 7.2839956)
+
+[node name="Streetligh37" parent="Streetligh" unique_id=1710393356 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.51605, 0, 1.9311905e-05)
+
+[node name="Streetligh38" parent="Streetligh" unique_id=985522080 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -220.51634, 0, 7.283997)
+
+[node name="Streetligh39" parent="Streetligh" unique_id=1417732593 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -233.13013, 0, 2.026558e-05)
+
+[node name="Streetligh40" parent="Streetligh" unique_id=1414912229 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -233.13042, 0, 7.283998)
+
+[node name="Streetligh41" parent="Streetligh" unique_id=1380752006 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -243.55328, 0, 2.1219254e-05)
+
+[node name="Streetligh42" parent="Streetligh" unique_id=624122819 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -243.55357, 0, 7.283999)
+
+[node name="Streetligh43" parent="Streetligh" unique_id=167239874 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -256.16736, 0, 2.2411346e-05)
+
+[node name="Streetligh44" parent="Streetligh" unique_id=1762782816 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -256.16766, 0, 7.2840004)
+
+[node name="Streetligh45" parent="Streetligh" unique_id=631262173 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.20294, 0, 2.336502e-05)
+
+[node name="Streetligh46" parent="Streetligh" unique_id=537994918 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -268.20322, 0, 7.2840014)
+
+[node name="Streetligh47" parent="Streetligh" unique_id=417434995 instance=ExtResource("16_whjdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -280.81702, 0, 2.4557114e-05)
+
+[node name="Streetligh48" parent="Streetligh" unique_id=1904520723 instance=ExtResource("16_whjdy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -280.8173, 0, 7.2840023)

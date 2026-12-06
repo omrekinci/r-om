@@ -12,3 +12,8 @@ func _process(delta: float) -> void:
 		dlight.hide()
 	elif Global.level == 1:
 		dlight.show()
+	elif Global.level == 2:
+		next_level()
+		
+func next_level() -> void:
+	get_tree().change_scene_to_file("res://Level1/Level1.tscn")
