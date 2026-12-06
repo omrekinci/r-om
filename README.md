@@ -7,7 +7,8 @@ In the Game You Can:
 *Climb the Rock Wall                                               
 *Answer the Phone With E                                                
 *Change Levels by Answering the Phone                                               
-
+                                              
+I made the game with godot, I was gonna add more stuff but my first version got corrupted and I had to redo it, I used a lot of textures from AmbientCG and Sketchfab
 
 How to Install:                                               
 *Clicking the Link: https://github.com/omrekinci/r-om/releases/tag/1.0                                               
