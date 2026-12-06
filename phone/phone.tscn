@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://hyv2pjufemx0"]
+
+[ext_resource type="PackedScene" uid="uid://beeultfcp0xpc" path="res://phone/68915e37-f1c2-4486-b41f-fd2fe6711afa.glb" id="1_pu2er"]
+[ext_resource type="AudioStream" uid="uid://dqkfdlh5cknjh" path="res://phone/phone_ring.wav" id="2_vsac8"]
+[ext_resource type="Script" uid="uid://ctoo4luqfkgf7" path="res://phone/phonering.gd" id="3_prab7"]
+
+[node name="Phone" type="Node3D" unique_id=810066589]
+
+[node name="phonemodel" parent="." unique_id=1485618802 instance=ExtResource("1_pu2er")]
+
+[node name="phonering" type="AudioStreamPlayer3D" parent="." unique_id=1138700467]
+stream = ExtResource("2_vsac8")
+attenuation_model = 2
+script = ExtResource("3_prab7")

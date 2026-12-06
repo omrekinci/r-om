@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://d3bim1xr2ukod"]
+
+[ext_resource type="Script" uid="uid://buem6w8lsj260" path="res://player/player.gd" id="1_oul6g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2a8ig"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2a8ig"]
+radius = 0.9057168
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2a8ig"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1659205425]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+script = ExtResource("1_oul6g")
+
+[node name="PlayerCollisionShape" type="CollisionShape3D" parent="." unique_id=77740870]
+shape = SubResource("CapsuleShape3D_2a8ig")
+
+[node name="Head" type="Node3D" parent="." unique_id=1767072539]
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1812249748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4158522, 0)
+
+[node name="BodyArea" type="Area3D" parent="." unique_id=188004973]
+
+[node name="BodyCollisionShape" type="CollisionShape3D" parent="BodyArea" unique_id=113144108]
+shape = SubResource("SphereShape3D_2a8ig")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1893363002]
+visible = false
+mesh = SubResource("CapsuleMesh_2a8ig")
+
+[connection signal="area_entered" from="BodyArea" to="." method="_on_body_area_area_entered"]
+[connection signal="area_exited" from="BodyArea" to="." method="_on_body_area_area_exited"]

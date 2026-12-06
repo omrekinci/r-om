@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://4780opwp4owf"]
+
+[ext_resource type="Script" uid="uid://ckjiotrpmt2jj" path="res://button/button_area.gd" id="1_opf05"]
+[ext_resource type="PackedScene" uid="uid://b0enhnxw88kol" path="res://button/industrial_button.tscn" id="2_38736"]
+[ext_resource type="FontFile" uid="uid://dgpj50416qpt7" path="res://button/Minecraft.ttf" id="2_x4vop"]
+[ext_resource type="AudioStream" uid="uid://cgjb0la4qrfrm" path="res://button/button-click.wav" id="3_67klq"]
+[ext_resource type="Script" uid="uid://dtml7e11h77ce" path="res://button/industrial_button.gd" id="3_x4vop"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2a8ig"]
+radius = 0.5370108
+
+[node name="Button" type="Node3D" unique_id=1005053093]
+
+[node name="ButtonArea" type="Area3D" parent="." unique_id=589510237]
+script = ExtResource("1_opf05")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ButtonArea" unique_id=2100407496]
+
+[node name="Label" type="Label" parent="ButtonArea/CanvasLayer" unique_id=1037631065]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -166.5
+offset_top = 20.0
+offset_right = 166.5
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_x4vop")
+theme_override_font_sizes/font_size = 24
+text = "Press \"E\" to Press the Button"
+
+[node name="ButtonClick" type="AudioStreamPlayer" parent="ButtonArea" unique_id=805223045]
+stream = ExtResource("3_67klq")
+
+[node name="ButtonCollisionShape" type="CollisionShape3D" parent="ButtonArea" unique_id=272249838]
+shape = SubResource("SphereShape3D_2a8ig")
+
+[node name="Sketchfab_Scene" parent="ButtonArea" unique_id=209894536 instance=ExtResource("2_38736")]
+script = ExtResource("3_x4vop")
+
+[connection signal="area_entered" from="ButtonArea" to="ButtonArea" method="_on_area_entered"]
+[connection signal="area_exited" from="ButtonArea" to="ButtonArea" method="_on_area_exited"]

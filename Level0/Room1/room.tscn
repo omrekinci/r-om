@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://duer6b1uqsi38"]
+
+[ext_resource type="Texture2D" uid="uid://c1yf4r6hlqme" path="res://Level0/Room1/roomtextures/WoodFloor051_2K-PNG_Color.png" id="1_jww3h"]
+[ext_resource type="Texture2D" uid="uid://7ew3ihcrg5tp" path="res://Level0/Room1/roomtextures/WoodFloor051_2K-PNG_NormalGL.png" id="2_r5id6"]
+[ext_resource type="Texture2D" uid="uid://b5c8pnq42boa6" path="res://Level0/Room1/roomtextures/WoodFloor051_2K-PNG_Roughness.png" id="3_tge7e"]
+[ext_resource type="Texture2D" uid="uid://drqtskggs2x3j" path="res://Level0/Room1/roomtextures/Wallpaper001A_2K-PNG_Color.png" id="4_2jr08"]
+[ext_resource type="Texture2D" uid="uid://c0yat10luaech" path="res://Level0/Room1/roomtextures/Wallpaper001A_2K-PNG_NormalGL.png" id="5_7jmfj"]
+[ext_resource type="Texture2D" uid="uid://ddet0g26mtfvb" path="res://Level0/Room1/roomtextures/Wallpaper001A_2K-PNG_Roughness.png" id="6_ll8my"]
+[ext_resource type="Script" uid="uid://b3djfoo8uvg10" path="res://Level0/Room1/ceiling.gd" id="7_7qstd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xtbfl"]
+roughness_texture = ExtResource("6_ll8my")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("5_7jmfj")
+detail_enabled = true
+detail_albedo = ExtResource("4_2jr08")
+detail_normal = ExtResource("5_7jmfj")
+uv1_scale = Vector3(3, 3, 3)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7taos"]
+material = SubResource("StandardMaterial3D_xtbfl")
+size = Vector2(3, 3)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ltb15"]
+data = PackedVector3Array(1.5, 0, 1.5, -1.5, 0, 1.5, 1.5, 0, -1.5, -1.5, 0, 1.5, -1.5, 0, -1.5, 1.5, 0, -1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4qax"]
+roughness_texture = ExtResource("3_tge7e")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("2_r5id6")
+detail_enabled = true
+detail_albedo = ExtResource("1_jww3h")
+detail_normal = ExtResource("2_r5id6")
+uv1_scale = Vector3(3, 3, 3)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2a8ig"]
+material = SubResource("StandardMaterial3D_p4qax")
+size = Vector2(3, 3)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5poxs"]
+data = PackedVector3Array(1.5, 0, 1.5, -1.5, 0, 1.5, 1.5, 0, -1.5, -1.5, 0, 1.5, -1.5, 0, -1.5, 1.5, 0, -1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pielt"]
+roughness_texture = ExtResource("6_ll8my")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("5_7jmfj")
+detail_enabled = true
+detail_albedo = ExtResource("4_2jr08")
+detail_normal = ExtResource("5_7jmfj")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ewi3i"]
+material = SubResource("StandardMaterial3D_pielt")
+size = Vector2(3, 2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4h5ls"]
+data = PackedVector3Array(1.5, 0, 1, -1.5, 0, 1, 1.5, 0, -1, -1.5, 0, 1, -1.5, 0, -1, 1.5, 0, -1)
+
+[node name="Room" type="Node3D" unique_id=1240299691]
+
+[node name="Ceiling" type="MeshInstance3D" parent="." unique_id=1787089054]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 2, 0)
+mesh = SubResource("PlaneMesh_7taos")
+script = ExtResource("7_7qstd")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Ceiling" unique_id=86527351]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0.19326806, 0.024952156)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ceiling" unique_id=1724039667]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling/StaticBody3D" unique_id=918761370]
+shape = SubResource("ConcavePolygonShape3D_ltb15")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=115368287]
+mesh = SubResource("PlaneMesh_2a8ig")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1175973396]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1289661260]
+shape = SubResource("ConcavePolygonShape3D_5poxs")
+
+[node name="Wall" type="MeshInstance3D" parent="Floor" unique_id=1074679946]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 1, -1.5)
+mesh = SubResource("PlaneMesh_ewi3i")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Wall" unique_id=768584947]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Wall/StaticBody3D" unique_id=468878754]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_4h5ls")
+
+[node name="Wall2" type="MeshInstance3D" parent="Floor" unique_id=706710087]
+transform = Transform3D(-4.371139e-08, -0.99999994, 4.3711385e-08, 0, -4.3711385e-08, -0.99999994, 1, -4.3711385e-08, 1.9106853e-15, 1.5, 1, 0)
+mesh = SubResource("PlaneMesh_ewi3i")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Wall2" unique_id=761233616]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Wall2/StaticBody3D" unique_id=1948481291]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_4h5ls")
+
+[node name="Wall3" type="MeshInstance3D" parent="Floor" unique_id=451535486]
+transform = Transform3D(-4.371139e-08, 0.99999994, -4.3711385e-08, 0, -4.3711385e-08, -0.99999994, -1, -4.3711385e-08, 1.9106853e-15, -1.5, 1, 0)
+mesh = SubResource("PlaneMesh_ewi3i")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Wall3" unique_id=2054873034]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Wall3/StaticBody3D" unique_id=2019412812]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_4h5ls")
+
+[node name="Wall4" type="MeshInstance3D" parent="Floor" unique_id=1186396183]
+transform = Transform3D(-0.99999994, 8.742277e-08, 0, 3.8213705e-15, 4.3711385e-08, -0.9999999, -8.742277e-08, -0.99999994, -4.3711385e-08, 0, 1, 1.5)
+mesh = SubResource("PlaneMesh_ewi3i")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Wall4" unique_id=2108743099]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Wall4/StaticBody3D" unique_id=113750425]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_4h5ls")
