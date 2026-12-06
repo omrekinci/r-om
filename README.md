@@ -10,7 +10,7 @@ In the Game You Can:
 
 
 How to Install:                                               
-*Clicking the Link:                                                
+*Clicking the Link: https://github.com/omrekinci/r-om/releases/tag/1.0                                               
 *Installing the EXE file                                               
 *Opening the Game                                               
 
